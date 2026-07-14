@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+    <title>The Simpsons API</title>
+  </head>
+
+  <body class="bg-slate-900 text-slate-100 min-h-screen font-sans">
+    <header class="bg-slate-900 text-center p-8 border-b border-red-500">
+      <h1 class="text-5xl font-extrabold text-red-500 uppercase pb-6">
+        THE SIMPSONS API
+      </h1>
+
+      <button
+        id="btnCargar"
+        class="bg-red-600 hover:bg-red-800 text-white font-bold py-2 px-8 text-lg cursor-pointer transition-colors"
+      >
+        Buscar Personajes
+      </button>
+    </header>
+
+    <main>
+      <!-- Aquí aparecen las tarjetas -->
+
+      <div
+        id="simpsons-contenedor"
+        class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5 p-6"
+      ></div>
+
+      <!-- MODAL FLOTANTE -->
+
+      <div
+        id="modal"
+        class="hidden fixed inset-0 bg-black/70 flex items-center justify-center z-50"
+      >
+        <div
+          class="bg-slate-900 border border-red-500 rounded-lg p-6 w-96 relative"
+        >
+          <!-- Botón cerrar -->
+
+          <button
+            id="btnCerrar"
+            class="absolute top-2 right-3 text-white text-2xl font-bold hover:text-red-500"
+          >
+            X
+          </button>
+
+          <!-- Aquí aparecen los detalles -->
+
+          <div id="detalle"></div>
+        </div>
+      </div>
+    </main>
+
+    <script src="thesimpsonsAPI.js"></script>
+  </body>
+</html>
