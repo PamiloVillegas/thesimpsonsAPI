@@ -1,12 +1,17 @@
 //capturar elementos del DOM
+let paginaActual = 1;
 
-const btnCargar = document.getElementById("btnCargar");
-
+const btnCargarPersonajes = document.getElementById("btnCargarPersonajes");
 const contenedor = document.getElementById("simpsons-contenedor");
+
+//Botones paginacion
+const btnAnterior = document.getElementById("btnAnterior");
+const btnSiguiente = document.getElementById("btnSiguiente");
+const pagina = document.getElementById("pagina");
 
 //función para obtener personajes de The Simpsons
 
-async function obtenerSimpsons() {
+async function obtenerPersonajes() {
   try {
     //mensaje mientras carga
 
@@ -19,7 +24,9 @@ async function obtenerSimpsons() {
 
     //consumir API
 
-    const respuesta = await fetch("https://thesimpsonsapi.com/api/characters");
+    const respuesta = await fetch(
+      `https://thesimpsonsapi.com/api/characters?page=${paginaActual}`,
+    );
 
     //validar respuesta
 
@@ -30,10 +37,11 @@ async function obtenerSimpsons() {
     //convertir respuesta a JSON
 
     const datos = await respuesta.json();
+    pagina.textContent = `Página ${paginaActual} de ${datos.pages}`;
 
-    //Dragon Ball utiliza items
+    //The Simpsons API utiliza results
 
-    const listaPersonajes = datos.items;
+    const listaPersonajes = datos.results;
 
     //limpiar contenedor
 
@@ -51,13 +59,13 @@ async function obtenerSimpsons() {
       const tarjeta = document.createElement("div");
 
       tarjeta.className =
-        "bg-slate-800 border border-red-700 p-4 text-center rounded";
+        "bg-slate-800 border border-yellow-200 p-4 text-center rounded";
 
       //crear imagen
 
       const imagen = document.createElement("img");
 
-      imagen.src = personaje.image;
+      imagen.src = `https://cdn.thesimpsonsapi.com/500${personaje.portrait_path}`;
 
       imagen.alt = personaje.name;
 
@@ -80,14 +88,6 @@ async function obtenerSimpsons() {
 
       nombre.textContent = personaje.name;
 
-      //crear raza
-
-      const raza = document.createElement("p");
-
-      raza.className = "text-sm text-yellow-400";
-
-      raza.textContent = personaje.race;
-
       //agregar elementos a la tarjeta
 
       tarjeta.appendChild(imagen);
@@ -96,9 +96,7 @@ async function obtenerSimpsons() {
 
       tarjeta.appendChild(nombre);
 
-      tarjeta.appendChild(raza);
-
-      //evento click en la imagen
+      //click en la imagen para abrir el modal con detalles del personaje
 
       imagen.addEventListener("click", () => {
         mostrarDetalle(personaje);
@@ -130,12 +128,9 @@ function mostrarDetalle(personaje) {
 
   detalle.innerHTML = `
 
-
     <img
-    src="${personaje.image}"
+    src="https://cdn.thesimpsonsapi.com/500${personaje.portrait_path}"
     class="w-48 h-48 mx-auto">
-
-
 
     <h2 class="text-3xl font-bold 
     text-center mt-4 text-red-500">
@@ -144,45 +139,39 @@ function mostrarDetalle(personaje) {
 
     </h2>
 
-
-
-
-    <div class="mt-5 space-y-2">
-
+    <div class="mt-5 space-y-2 text-black">
 
       <p>
       <strong>ID:</strong> 
       ${personaje.id}
       </p>
 
-
       <p>
-      <strong>Raza:</strong> 
-      ${personaje.race}
-      </p>
-
-
-      <p>
-      <strong>Género:</strong> 
+      <strong>Genero:</strong> 
       ${personaje.gender}
       </p>
 
-
       <p>
-      <strong>Ki:</strong> 
-      ${personaje.ki}
+      <strong>Edad:</strong> 
+      ${personaje.age}
       </p>
 
-
       <p>
-      <strong>Afiliación:</strong> 
-      ${personaje.affiliation}
+      <strong>Ocupacion:</strong> 
+      ${personaje.occupation}
       </p>
 
+      <p>
+      <strong>Frase:</strong> 
+      ${personaje.phrases[0]}
+      </p>
+
+      <p>
+      <strong>Estado:</strong> 
+      ${personaje.status}
+      </p>
 
     </div>
-
-
   `;
 
   //mostrar modal
@@ -210,4 +199,12 @@ modal.addEventListener("click", (e) => {
 
 //evento botón cargar
 
-btnCargar.addEventListener("click", obtenerSimpsons);
+btnCargarPersonajes.addEventListener("click", obtenerPersonajes);
+btnSiguiente.addEventListener("click", () => {
+  paginaActual++;
+  obtenerPersonajes();
+});
+btnAnterior.addEventListener("click", () => {
+  paginaActual--;
+  obtenerPersonajes();
+});
